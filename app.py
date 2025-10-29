@@ -112,14 +112,19 @@ Total Calories: [Sum]
 # ============================================================
 # 5️⃣ Generate and Display Model Response
 # ------------------------------------------------------------
-# When the user submits an image, process it and display
-# the model’s response in a readable format.
+# When the user clicks "Analyze Image", ensure that both
+# a text prompt and an image are provided before processing.
+# If both inputs are valid, send them to the Gemini model and
+# display the AI-generated response in a formatted output.
 # ============================================================
 if submit_button:
-    try:
-        image_data = prepare_image_input(uploaded_file)
-        response = get_gemini_response(nutrition_prompt, image_data, user_input)
-        st.subheader("💡 Model’s Response:")
-        st.write(response)
-    except Exception as e:
-        st.error(f"Error: {e}")
+    if uploaded_file and user_input:
+        try:
+            image_data = prepare_image_input(uploaded_file)
+            response = get_gemini_response(nutrition_prompt, image_data, user_input)
+            st.subheader("💡 Model’s Response:")
+            st.write(response)
+        except Exception as e:
+            st.error(f"❌ An error occurred: {e}")
+    else:
+        st.warning("⚠️ Please provide both a text prompt and an image before submitting.")
